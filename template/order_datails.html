@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Detail{% endblock %}
+
+{% block content %}
+<div class="card shadow p-4 mt-4">
+  <h3 class="text-primary mb-3">🧾 Order #{{ order.id }}</h3>
+
+  <ul class="list-group mb-3">
+    <li class="list-group-item"><strong>Product:</strong> {{ order.product.product_name }}</li>
+    <li class="list-group-item"><strong>Quantity:</strong> {{ order.quantity }}</li>
+    <li class="list-group-item"><strong>Order Date:</strong> {{ order.order_date|date:"Y-m-d H:i" }}</li>
+  </ul>
+
+  <a href="{% url 'orders' %}" class="btn btn-secondary">⬅️ Back to Orders</a>
+</div>
+{% endblock %}

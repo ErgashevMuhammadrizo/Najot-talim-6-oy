@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}Update Order{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">🛠 Update Order</h2>
+
+    <div class="card shadow-lg p-4">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Product</label>
+                    {{ form.product }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Quantity</label>
+                    {{ form.quantity }}
+                </div>
+            </div>
+
+            <div class="mt-4 text-end">
+                <a href="{% url 'orders' %}" class="btn btn-secondary">⬅ Back</a>
+                <button type="submit" class="btn btn-success">💾 Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

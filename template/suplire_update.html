@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Update Supplier{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">🛠 Update Supplier</h2>
+
+    <div class="card shadow-lg p-4 border-0 rounded-4">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Company Name</label>
+                    {{ form.company_name }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Contact Name</label>
+                    {{ form.contact_name }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Contact Title</label>
+                    {{ form.contact_title }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Address</label>
+                    {{ form.address }}
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">City</label>
+                    {{ form.city }}
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Region</label>
+                    {{ form.region }}
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Postal Code</label>
+                    {{ form.postal_code }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Country</label>
+                    {{ form.country }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Phone</label>
+                    {{ form.phone }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Fax</label>
+                    {{ form.fax }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Homepage</label>
+                    {{ form.homepage }}
+                </div>
+            </div>
+
+            <div class="mt-4 text-end">
+                <a href="{% url 'suppliers' %}" class="btn btn-secondary px-4">⬅ Back</a>
+                <button type="submit" class="btn btn-success px-4">💾 Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Store Home{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Categories (Left Side) -->
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning">
+                <h5 class="card-title mb-0">📁 Categories</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    {% for category in categories %}
+                    <a href="?category={{ category.id }}" class="list-group-item list-group-item-action {% if request.GET.category == category.id|stringformat:'s' %}active{% endif %}">
+                        {{ category.category_name }}
+                        <span class="badge bg-secondary float-end">
+                            {{ category.product_set.count }}
+                        </span>
+                    </a>
+                    {% empty %}
+                    <div class="text-muted text-center py-3">No categories found</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products (Right Side) -->
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="card-title mb-0">📦 Products</h5>
+            </div>
+            <div class="card-body">
+                {% if selected_category %}
+                <h6 class="mb-3">Category: {{ selected_category.category_name }}</h6>
+                {% endif %}
+                
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Supplier</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for product in products %}
+                            <tr>
+                                <td>{{ product.product_name }}</td>
+                                <td>{{ product.category.category_name }}</td>
+                                <td>{{ product.supplier.company_name }}</td>
+                                <td>${{ product.unit_price }}</td>
+                                <td>{{ product.units_in_stock }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center py-3">No products found</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

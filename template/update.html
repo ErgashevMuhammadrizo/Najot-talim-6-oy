@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Update Product{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">🛠 Update Product</h2>
+
+    <div class="card shadow-lg p-4">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Product Name</label>
+                    {{ form.product_name }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Supplier</label>
+                    {{ form.supplier }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Category</label>
+                    {{ form.category }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Quantity per Unit</label>
+                    {{ form.quantity_per_unit }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Unit Price</label>
+                    {{ form.unit_price }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Units in Stock</label>
+                    {{ form.units_in_stock }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Units on Order</label>
+                    {{ form.units_on_order }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Reorder Level</label>
+                    {{ form.reorder_level }}
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-bold">Discontinued</label>
+                    {{ form.discontinued }}
+                </div>
+            </div>
+
+            <div class="mt-4 text-end">
+                <a href="{% url 'products' %}" class="btn btn-secondary">⬅ Back</a>
+                <button type="submit" class="btn btn-success">💾 Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
